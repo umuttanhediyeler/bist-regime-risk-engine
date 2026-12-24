@@ -1,6 +1,6 @@
 # Regime-Protected Portfolio Optimization & Tail-Risk Engine (BIST 100)
 
-A quantitative risk management and portfolio optimization framework developed in **Julia** for emerging market equities (Borsa İstanbul — BIST 100). The model integrates **No-Intercept GARCH(1,1)** volatility estimation, **Student-$t$ fat-tailed shocks**, **Poisson jump-diffusion**, **Kupiec POF backtesting**, and an **autonomous volatility regime detector** with Money Market Fund (PPF) cash buffers.
+A quantitative risk management and portfolio optimization framework developed in **Julia** for emerging market equities (Borsa İstanbul - BIST 100). The model integrates **No-Intercept GARCH(1,1)** volatility estimation, **Student-$t$ fat-tailed shocks**, **Poisson jump-diffusion**, **Kupiec POF backtesting**, and an **autonomous volatility regime detector** with Money Market Fund (PPF) cash buffers.
 
 ## Methodology
 * **Volatility:** No-Intercept GARCH(1,1) calibrated over a rolling 756-trading-day window.
