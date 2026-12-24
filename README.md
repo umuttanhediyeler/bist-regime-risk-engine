@@ -10,9 +10,9 @@ A quantitative risk management and portfolio optimization framework developed in
 
 ## Modes
 Run via `julia -t 8 src/bist_motor_v4_5.jl`:
-1. **Portfolio Risk Analysis** — VaR, CVaR, quantile map, histogram, conditional expectations.
-2. **Portfolio Optimization** — Constrained weight rebalancing + defensive PPF buffer.
-3. **Autonomous Portfolio Construction** — Scans a 50-stock liquid BIST pool and builds a regime-protected portfolio.
+1. **Portfolio Risk Analysis** - VaR, CVaR, quantile map, histogram, conditional expectations.
+2. **Portfolio Optimization** - Constrained weight rebalancing + defensive PPF buffer.
+3. **Autonomous Portfolio Construction** - Scans a 50-stock liquid BIST pool and builds a regime-protected portfolio.
 
 ## Prerequisites & Installation
 ```julia
