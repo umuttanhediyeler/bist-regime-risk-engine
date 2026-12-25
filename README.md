@@ -35,6 +35,12 @@ Run via `julia -t 8 src/bist_motor_v5_0.jl` (or `include("src/bist_motor_v5_0.jl
 2. **Portfolio Optimization** - Constrained weight rebalancing + defensive PPF buffer.
 3. **Autonomous Portfolio Construction** - Scans the 50-stock liquid BIST pool and builds a regime-protected portfolio.
 
+
+## Academic Disclaimer
+Developed strictly for academic research and educational purposes in econometrics and quantitative finance. Does **not** constitute investment advice.
+
+See [DISCLAIMER.md](DISCLAIMER.md) for full legal notices, SPK (Turkey) disclosures, and model limitations.
+
 ## Prerequisites & Installation
 ```julia
 using Pkg
