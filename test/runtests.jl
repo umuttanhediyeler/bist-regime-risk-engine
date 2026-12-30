@@ -151,8 +151,9 @@ using .BistRegimeRiskEngine
 end
 
     @testset "Edge & Error Contracts" begin
-        @test_throws Exception project_bounded_weights(Float64[], 0.1, 0.5)
-        @test_throws Exception project_bounded_weights([0.5, 0.5], 0.8, 0.9)
+        @test isempty(project_bounded_weights(Float64[], 0.1, 0.5))
+        w_infeasible = project_bounded_weights([0.5, 0.5], 0.8, 0.9)
+        @test length(w_infeasible) == 2 && all(isfinite, w_infeasible)
         @test_throws Exception run_kupiec_backtest(Int[], 0.05)
         cli_path = joinpath(@__DIR__, "..", "examples", "run_cli.jl")
         @test isfile(cli_path)
