@@ -45,3 +45,5 @@ See [DISCLAIMER.md](DISCLAIMER.md) for full legal notices, SPK (Turkey) disclosu
 ```julia
 using Pkg
 Pkg.add(["Downloads", "JSON3", "ARCHModels", "Distributions"])
+
+[Documentation](https://umuttanhediyeler.github.io/bist-regime-risk-engine/)
