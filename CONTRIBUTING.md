@@ -28,3 +28,5 @@ Expand the liquid BIST candidate pool from 50 to ~80–85 tickers with continuou
 Add automated unit tests using Julia's built-in Test standard library (test/runtests.jl).
 Add pluggable market data adapters for other exchanges (e.g., S&P 500, DAX).
 Expose horizon_days and capital as CLI arguments or a configuration file.
+
+See `README.md` for the legal disclaimer, `examples/run_cli.jl` for CLI usage, and run `Pkg.test()` before submitting changes.

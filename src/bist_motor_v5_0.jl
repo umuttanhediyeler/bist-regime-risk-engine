@@ -130,6 +130,11 @@ end
 # 2. DATA INGESTION & CLEANING
 # =============================================================================
 
+"""
+    fetch_ticker_prices(ticker::String, start_unix::Int, end_unix::Int, headers::Vector{Pair{String, String}})::Vector{Float64}
+
+Fetch historical closing prices for a single ticker over a Unix timestamp range.
+"""
 function fetch_ticker_prices(ticker::String, start_unix::Int, end_unix::Int, headers::Vector{Pair{String, String}})::Vector{Float64}
     url = "https://query1.finance.yahoo.com/v8/finance/chart/$(ticker)?period1=$(start_unix)&period2=$(end_unix)&interval=1d"
     io = IOBuffer()
@@ -139,6 +144,11 @@ function fetch_ticker_prices(ticker::String, start_unix::Int, end_unix::Int, hea
     return Float64[Float64(x) for x in raw_closes if !isnothing(x)]
 end
 
+"""
+    download_data(tickers::Vector{String}, lookback_days::Int)::Dict{String,
+
+Download raw closing price series for multiple tickers across a lookback window.
+"""
 function download_data(tickers::Vector{String}, lookback_days::Int)::Dict{String, Vector{Float64}}
     end_unix = round(Int, datetime2unix(now()))
     start_unix = round(Int, datetime2unix(now() - Day(round(Int, lookback_days * 1.6))))
@@ -608,6 +618,11 @@ function Base.show(io::IO, reg::RegimeState)
     println(io, "    Decision Metrics         : 3d Vol: $(round(reg.vol_ratio_3d, digits=2))x | 10d Vol: $(round(reg.vol_ratio_10d, digits=2))x | GARCH Heat: $(round(reg.garch_heat, digits=2))x | 5d Ret: $(round(reg.return_5d * 100, digits=2))%")
 end
 
+"""
+    print_quantiles_and_histogram(io::IO, sim::SimulationResult)
+
+Write quantile summary and ASCII histogram of simulation outcomes to `io`.
+"""
 function print_quantiles_and_histogram(io::IO, sim::SimulationResult)
     println(io, "-----------------------------------------------------------------")
     println(io, "[SCENARIO QUANTILE MAP — $(length(sim.net_pnl)) Scenarios]")
@@ -633,6 +648,11 @@ function print_quantiles_and_histogram(io::IO, sim::SimulationResult)
     end
 end
 
+"""
+    print_report(io::IO, report::EngineReport)
+
+Write formatted `EngineReport` summary to `io`.
+"""
 function print_report(io::IO, report::EngineReport)
     sim = report.simulation
     println(io, "\n=================================================================")
@@ -694,6 +714,11 @@ function print_report(io::IO, report::EngineReport)
     println(io, "=================================================================")
 end
 
+"""
+    save_scenarios_csv(sim::SimulationResult, filename::String)::String
+
+Persist simulated scenario paths to `filename` and return the output path.
+"""
 function save_scenarios_csv(sim::SimulationResult, filename::String)::String
     path = joinpath(homedir(), "Desktop", filename)
     mkpath(dirname(path))
@@ -710,6 +735,11 @@ end
 # 8. CLI PROMPT & ENTRY POINT
 # =============================================================================
 
+"""
+    prompt_mode_choice()::String
+
+Prompt interactively until a valid mode choice in `1:3` is entered.
+"""
 function prompt_mode_choice()::String
     while true
         println("\n=== BIST 100 QUANTITATIVE PORTFOLIO & RISK ENGINE (V5.0) ===")
