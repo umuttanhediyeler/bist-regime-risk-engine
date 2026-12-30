@@ -1,5 +1,5 @@
 # API Reference
 
-```@utodocs
+```@autodocs
 Modules = [BistRegimeRiskEngine]
-```J
+```

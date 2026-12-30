@@ -7,67 +7,38 @@ catch
     using LinearAlgebra
 end
 if Base.find_package("BistRegimeRiskEngine") === nothing
-    include(joinpath(@__DIR__, "..", "src", "BISTRegimeRiskEngine.jl"))
 end
-using .BistRegimeRiskEngine
+using BistRegimeRiskEngine
 
 @testset "BistRegimeRiskEngine.jl" begin
     @test !isempty(names(BistRegimeRiskEngine))
-    @testset "MarketData" begin
+@testset "GarchModel" begin
     end
-    @testset "GarchModel" begin
+@testset "RegimeState" begin
     end
-    @testset "BacktestResult" begin
+@testset "SimulationResult" begin
     end
-    @testset "RegimeState" begin
+@testset "EngineReport" begin
     end
-    @testset "ConditionalMetrics" begin
+@testset "download_data" begin
     end
-    @testset "SimulationResult" begin
+@testset "fit_garch_models" begin
     end
-    @testset "PortfolioAllocation" begin
+@testset "build_stressed_correlation" begin
     end
-    @testset "EngineReport" begin
+@testset "detect_market_regime" begin
     end
-    @testset "fetch_ticker_prices" begin
+@testset "optimize_weights" begin
     end
-    @testset "download_data" begin
+@testset "simulate_risk" begin
     end
-    @testset "clean_data" begin
+@testset "run_optimization_mode" begin
     end
-    @testset "fit_garch_models" begin
+@testset "run_construction_mode" begin
     end
-    @testset "nearest_correlation_matrix" begin
+@testset "print_report" begin
     end
-    @testset "build_stressed_correlation" begin
-    end
-    @testset "run_kupiec_backtest" begin
-    end
-    @testset "detect_market_regime" begin
-    end
-    @testset "project_bounded_weights" begin
-    end
-    @testset "optimize_weights" begin
-    end
-    @testset "compute_conditional_metrics" begin
-    end
-    @testset "simulate_risk" begin
-    end
-    @testset "run_risk_analysis_mode" begin
-    end
-    @testset "run_optimization_mode" begin
-    end
-    @testset "select_autonomous_universe" begin
-    end
-    @testset "run_construction_mode" begin
-    end
-    @testset "print_quantiles_and_histogram" begin
-    end
-    @testset "print_report" begin
-    end
-    @testset "save_scenarios_csv" begin
-    end
-    @testset "prompt_mode_choice" begin
+@testset "prompt_mode_choice" begin
     end
 
     @testset "Tempdir & IO Isolation" begin

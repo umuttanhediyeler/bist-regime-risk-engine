@@ -4,7 +4,7 @@ using BistRegimeRiskEngine
 makedocs(
     sitename = "BistRegimeRiskEngine.jl",
     modules = [BistRegimeRiskEngine],
-    format = Documenter.HTMLl(;
+    format = Documenter.HTML(;
         prettyurls = get(ENV, "CI", "false") == "true",
         canonical = "https://umuttanhediyeler.github.io/bist-regime-risk-engine/",
     ),

@@ -2,3 +2,6 @@
 .DS_Store
 Manifest.toml.bak
 docs/build/
+
+docs/Manifest.toml
+test/Manifest.toml

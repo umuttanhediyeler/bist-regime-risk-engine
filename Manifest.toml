@@ -2,7 +2,7 @@
 
 julia_version = "1.13.3"
 manifest_format = "2.1"
-project_hash = "c7a1dbedf3c43903f1328f32af7285b65cbaa398"
+project_hash = "71ffaf821db5f3cea1541d5a126885aee566e92c"
 
 [[deps.ADTypes]]
 git-tree-sha1 = "00374eeeb7065e0d08fbc44a813d41ed109a4ffa"
@@ -133,7 +133,7 @@ uuid = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
 version = "1.11.0"
 
 [[deps.BistRegimeRiskEngine]]
-deps = ["ARCHModels", "Distributions", "Downloads", "JSON3"]
+deps = ["ARCHModels", "Dates", "DelimitedFiles", "Distributions", "Downloads", "JSON3", "LinearAlgebra", "Random", "Statistics"]
 path = "."
 uuid = "b7a4c2e0-8f1d-4e92-9a3c-5d6f7e8a9b0c"
 version = "5.0.0"
