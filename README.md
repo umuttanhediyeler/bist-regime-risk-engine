@@ -1,5 +1,7 @@
 # Regime-Protected Portfolio Optimization & Tail-Risk Engine (BIST 100)
 
+[![Docs](https://img.shields.io/badge/docs-dev-blue.svg)](https://umuttanhediyeler.github.io/bist-regime-risk-engine/dev/)
+
 A quantitative risk management and portfolio optimization framework developed in **Julia** for emerging market equities (Borsa İstanbul - BIST 100). The model integrates **No-Intercept GARCH(1,1)** volatility estimation, **Student-$t$ fat-tailed shocks**, **Poisson jump-diffusion**, **Kupiec POF backtesting**, and an **autonomous volatility regime detector** with Money Market Fund (PPF) cash buffers.
 
 > **Version 5.0 (Idiomatic Refactor):** Restructured into single-responsibility functions with explicit return type annotations, immutable `struct` data containers, English identifiers, and strict separation between computation and `IO` reporting layers.
@@ -41,9 +43,12 @@ Developed strictly for academic research and educational purposes in econometric
 
 See [DISCLAIMER.md](DISCLAIMER.md) for full legal notices, SPK (Turkey) disclosures, and model limitations.
 
-## Prerequisites & Installation
+## Installation & Testing
 ```julia
 using Pkg
-Pkg.add(["Downloads", "JSON3", "ARCHModels", "Distributions"])
+Pkg.activate(".")
+Pkg.instantiate()
+Pkg.test()
+```
 
-[Documentation](https://umuttanhediyeler.github.io/bist-regime-risk-engine/)
+Full API documentation: [Documentation (GitHub Pages)](https://umuttanhediyeler.github.io/bist-regime-risk-engine/dev/)

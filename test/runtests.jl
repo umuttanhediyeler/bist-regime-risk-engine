@@ -1,45 +1,9 @@
 using Test
-try
-    using LinearAlgebra
-catch
-    stdlib_la = joinpath(Sys.BINDIR, "..", "share", "julia", "stdlib", "v" * string(VERSION.major) * "." * string(VERSION.minor), "LinearAlgebra")
-    isdir(stdlib_la) && push!(LOAD_PATH, stdlib_la)
-    using LinearAlgebra
-end
-if Base.find_package("BistRegimeRiskEngine") === nothing
-end
+using LinearAlgebra
 using BistRegimeRiskEngine
 
 @testset "BistRegimeRiskEngine.jl" begin
     @test !isempty(names(BistRegimeRiskEngine))
-@testset "GarchModel" begin
-    end
-@testset "RegimeState" begin
-    end
-@testset "SimulationResult" begin
-    end
-@testset "EngineReport" begin
-    end
-@testset "download_data" begin
-    end
-@testset "fit_garch_models" begin
-    end
-@testset "build_stressed_correlation" begin
-    end
-@testset "detect_market_regime" begin
-    end
-@testset "optimize_weights" begin
-    end
-@testset "simulate_risk" begin
-    end
-@testset "run_optimization_mode" begin
-    end
-@testset "run_construction_mode" begin
-    end
-@testset "print_report" begin
-    end
-@testset "prompt_mode_choice" begin
-    end
 
     @testset "Tempdir & IO Isolation" begin
         mktempdir() do tmpdir

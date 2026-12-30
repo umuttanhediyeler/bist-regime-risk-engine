@@ -41,12 +41,22 @@ end
 # 1. DATA STRUCTURES (STRUCTS)
 # =============================================================================
 
+"""
+    MarketData
+
+Aligned BIST equity dataset returned by `clean_data` (`tickers`, `returns` matrix, latest `prices`).
+"""
 struct MarketData
     tickers::Vector{String}
     returns::Matrix{Float64}
     prices::Vector{Float64}
 end
 
+"""
+    GarchModel
+
+Fitted No-Intercept GARCH(1,1) parameters (`mu`, `omega`, `alpha`, `beta`, `last_variance`, `cond_vol_series`).
+"""
 struct GarchModel
     mu::Float64
     omega::Float64
@@ -56,6 +66,11 @@ struct GarchModel
     cond_vol_series::Vector{Float64}
 end
 
+"""
+    BacktestResult
+
+Kupiec POF VaR backtest summary (`test_days`, `expected_violations`, `actual_violations`, `lr_stat`, `p_value`, `passed`).
+"""
 struct BacktestResult
     test_days::Int
     expected_violations::Float64
@@ -65,6 +80,11 @@ struct BacktestResult
     passed::Bool
 end
 
+"""
+    RegimeState
+
+Detected volatility regime (`label`, `switch_status`), stress multipliers, PPF `buffer_ratio`, and diagnostic ratios.
+"""
 struct RegimeState
     label::String
     switch_status::String
@@ -78,6 +98,11 @@ struct RegimeState
     return_5d::Float64
 end
 
+"""
+    ConditionalMetrics
+
+Conditional gain/loss and interquartile distribution metrics (`expected_gain`, `expected_loss`, `payoff_ratio`, `q25`, `q75`, `core_mean`).
+"""
 struct ConditionalMetrics
     expected_gain::Float64
     expected_loss::Float64
@@ -87,6 +112,11 @@ struct ConditionalMetrics
     core_mean::Float64
 end
 
+"""
+    SimulationResult
+
+Monte Carlo tail-risk output (`net_pnl`, `terminal_values`, `var_amount`, `cvar_amount`, `win_probability`, `conditional`).
+"""
 struct SimulationResult
     net_pnl::Vector{Float64}
     terminal_values::Vector{Float64}
@@ -103,6 +133,11 @@ struct SimulationResult
     conditional::ConditionalMetrics
 end
 
+"""
+    PortfolioAllocation
+
+Lot-level allocation (`tickers`, `prices`, `lots`, `values`, `equity_weights`, `total_weights`, `cash_buffer`, `cash_ratio`, `scores`).
+"""
 struct PortfolioAllocation
     tickers::Vector{String}
     prices::Vector{Float64}
@@ -115,6 +150,11 @@ struct PortfolioAllocation
     scores::Vector{Float64}
 end
 
+"""
+    EngineReport
+
+Top-level report returned by engine modes combining `backtest`, `regime`, `simulation`, and optional `allocation`.
+"""
 struct EngineReport
     mode_title::String
     backtest::BacktestResult
@@ -248,6 +288,11 @@ end
 # 4. BACKTESTING & REGIME DETECTION
 # =============================================================================
 
+"""
+    run_kupiec_backtest(returns, weights, models; ...) -> BacktestResult
+
+Evaluate 99% VaR calibration via the Kupiec Proportion of Failures (POF) likelihood-ratio test.
+"""
 function run_kupiec_backtest(
     returns::Matrix{Float64},
     weights::Vector{Float64},
@@ -337,6 +382,11 @@ function project_bounded_weights(raw_w::Vector{Float64}, min_w::Float64, max_w::
     return w ./ sum(w)
 end
 
+"""
+    optimize_weights(returns, models, corr, regime; ...) -> Vector{Float64}
+
+Optimize bounded simplex weights maximizing risk-adjusted return net of concentration penalties.
+"""
 function optimize_weights(
     models::Vector{GarchModel},
     stressed_corr::Symmetric{Float64, Matrix{Float64}},
@@ -396,6 +446,11 @@ function compute_conditional_metrics(net_pnl::Vector{Float64})::ConditionalMetri
     return ConditionalMetrics(exp_gain, exp_loss, payoff, q25, q75, core_mean)
 end
 
+"""
+    simulate_risk(returns, weights, models, corr, regime; ...) -> SimulationResult
+
+Run multi-threaded Monte Carlo tail-risk simulation with Student-t shocks, Poisson jumps, and BIST limits.
+"""
 function simulate_risk(
     models::Vector{GarchModel},
     regime::RegimeState,
@@ -466,6 +521,11 @@ end
 # 6. MODE WORKFLOWS (PURE COMPUTATION — NO PRINTING)
 # =============================================================================
 
+"""
+    run_risk_analysis_mode(data, weights, capital; ...) -> EngineReport
+
+Execute Mode 1 (Portfolio Risk Analysis): GARCH fitting, regime detection, Kupiec backtest, and VaR/CVaR simulation.
+"""
 function run_risk_analysis_mode(
     tickers::Vector{String},
     equity_weights_within::Vector{Float64},
@@ -489,6 +549,11 @@ function run_risk_analysis_mode(
     return EngineReport("PORTFOLIO RISK ANALYSIS (V5.0 - MODE 1)", backtest, regime, sim, nothing, nothing, nothing, nothing)
 end
 
+"""
+    run_optimization_mode(data, weights, capital; ...) -> EngineReport
+
+Execute Mode 2 (Portfolio Optimization): constrained weight rebalancing with regime-driven PPF cash buffer.
+"""
 function run_optimization_mode(
     tickers::Vector{String},
     equity_weights_within::Vector{Float64},
@@ -516,6 +581,11 @@ function run_optimization_mode(
     return EngineReport("PORTFOLIO OPTIMIZATION (V5.0 - MODE 2)", backtest, regime, opt_sim, alloc, base_sim, equity_weights_within, nothing)
 end
 
+"""
+    select_autonomous_universe(data, models, corr, regime) -> Tuple
+
+Rank the 50-stock BIST pool by composite risk-adjusted score, size N dynamically, and deduplicate correlated assets.
+"""
 function select_autonomous_universe(
     data::MarketData,
     models::Vector{GarchModel},
@@ -559,6 +629,11 @@ function select_autonomous_universe(
     return selected, scores[selected], avg_market_corr
 end
 
+"""
+    run_construction_mode(data, capital; ...) -> EngineReport
+
+Execute Mode 3 (Autonomous Portfolio Construction): universe selection, bounded optimization, lot sizing, and risk simulation.
+"""
 function run_construction_mode(
     pool_tickers::Vector{String},
     capital::Float64,
