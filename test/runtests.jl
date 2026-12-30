@@ -1,4 +1,11 @@
 using Test
+try
+    using LinearAlgebra
+catch
+    stdlib_la = joinpath(Sys.BINDIR, "..", "share", "julia", "stdlib", "v" * string(VERSION.major) * "." * string(VERSION.minor), "LinearAlgebra")
+    isdir(stdlib_la) && push!(LOAD_PATH, stdlib_la)
+    using LinearAlgebra
+end
 if Base.find_package("BistRegimeRiskEngine") === nothing
     include(joinpath(@__DIR__, "..", "src", "BISTRegimeRiskEngine.jl"))
 end
@@ -99,4 +106,48 @@ using .BistRegimeRiskEngine
             @test isfile(sample_csv)
         end
     end
+# --- numerical-and-boundary-tests ---
+@testset "Core Numerical & Boundary Invariants" begin
+    @testset "project_bounded_weights" begin
+        w = project_bounded_weights([0.5, 0.3, 0.2], 0.05, 0.6)
+        @test length(w) == 3
+        @test isapprox(sum(w), 1.0; atol=1e-6)
+        @test all(x -> 0.05 - 1e-6 <= x <= 0.6 + 1e-6, w)
+    end
+
+    @testset "nearest_correlation_matrix & stress" begin
+        raw = [1.0 0.9 0.9; 0.9 1.0 0.9; 0.9 0.9 1.0]
+        corr = nearest_correlation_matrix(raw)
+        @test size(corr) == (3, 3)
+        @test issymmetric(corr)
+        @test all(isapprox.(diag(corr), 1.0; atol=1e-6))
+        @test minimum(eigvals(Matrix(corr))) >= -1e-6
+
+        stressed = build_stressed_correlation(Matrix(corr), 1.15)
+        @test size(stressed) == (3, 3)
+        @test all(isapprox.(diag(stressed), 1.0; atol=1e-6))
+        @test minimum(eigvals(Matrix(stressed))) >= -1e-6
+    end
+
+    @testset "compute_conditional_metrics" begin
+        pnl = collect(range(-10.0, 10.0; length=200))
+        metrics = compute_conditional_metrics(pnl)
+        @test metrics isa ConditionalMetrics
+        @test isfinite(metrics.core_mean)
+        @test isfinite(metrics.expected_gain)
+        @test isfinite(metrics.expected_loss)
+        @test metrics.q25 <= metrics.q75
+    end
+
+    @testset "clean_data" begin
+        tickers = ["AAA", "BBB"]
+        raw = Dict(
+            "AAA" => [100.0, 101.0, 102.5, 101.5, 103.0],
+            "BBB" => [50.0, 50.5, 51.0, 50.8, 51.5],
+        )
+        md = clean_data(tickers, raw)
+        @test md isa MarketData
+    end
+end
+
 end

@@ -159,6 +159,11 @@ function download_data(tickers::Vector{String}, lookback_days::Int)::Dict{String
     return raw_series
 end
 
+"""
+    clean_data(tickers::Vector{String}, raw_series::Dict{String, Vector{Float64}})::MarketData
+
+Align, validate, and clean raw ticker price series into a `MarketData` struct.
+"""
 function clean_data(tickers::Vector{String}, raw_series::Dict{String, Vector{Float64}})::MarketData
     valid_tickers = [t for t in tickers if haskey(raw_series, t)]
     isempty(valid_tickers) && error("No valid price series could be retrieved.")
@@ -175,6 +180,11 @@ end
 # 3. ECONOMETRIC CALIBRATION & CORRELATION
 # =============================================================================
 
+"""
+    fit_garch_models(returns::Matrix{Float64})::Tuple{Vector{GarchModel},
+
+Fit GARCH(1,1) models per asset column and return models plus conditional volatilities.
+"""
 function fit_garch_models(returns::Matrix{Float64})::Tuple{Vector{GarchModel}, Matrix{Float64}}
     n_assets = size(returns, 2)
     models = Vector{GarchModel}(undef, n_assets)
@@ -200,6 +210,11 @@ function fit_garch_models(returns::Matrix{Float64})::Tuple{Vector{GarchModel}, M
     return models, std_residuals
 end
 
+"""
+    nearest_correlation_matrix(mat::Matrix{Float64})::Symmetric{Float64,
+
+Project a symmetric matrix onto the nearest valid correlation matrix.
+"""
 function nearest_correlation_matrix(mat::Matrix{Float64})::Symmetric{Float64, Matrix{Float64}}
     eig = eigen(Symmetric(mat))
     clipped_vals = max.(eig.values, 1e-5)
@@ -208,6 +223,11 @@ function nearest_correlation_matrix(mat::Matrix{Float64})::Symmetric{Float64, Ma
     return Symmetric((inv_std .* reconstructed) .* inv_std')
 end
 
+"""
+    build_stressed_correlation(normal_corr::Matrix{Float64}, multiplier::Float64)::Symmetric{Float64,
+
+Scale off-diagonal correlations by `multiplier` and re-project to PSD.
+"""
 function build_stressed_correlation(normal_corr::Matrix{Float64}, multiplier::Float64)::Symmetric{Float64, Matrix{Float64}}
     stressed = clamp.(normal_corr .* multiplier, -0.98, 0.98)
     stressed[diagind(stressed)] .= 1.0
@@ -261,6 +281,11 @@ function run_kupiec_backtest(
     return BacktestResult(n_test, round(n_test * p, digits=1), violations, round(lr_stat, digits=3), round(p_val, digits=3), lr_stat < 3.841)
 end
 
+"""
+    detect_market_regime(returns::Matrix{Float64}, weights::Vector{Float64}, models::Vector{GarchModel})::RegimeState
+
+Classify current market regime from weighted returns and GARCH models.
+"""
 function detect_market_regime(returns::Matrix{Float64}, weights::Vector{Float64}, models::Vector{GarchModel})::RegimeState
     port_series = returns * weights
     vol_250d = std(port_series[end - 250:end])
@@ -284,6 +309,11 @@ end
 # 5. OPTIMIZATION & MONTE CARLO SIMULATION
 # =============================================================================
 
+"""
+    project_bounded_weights(raw_w::Vector{Float64}, min_w::Float64, max_w::Float64)::Vector{Float64}
+
+Project raw weights onto the simplex subject to `[min_w, max_w]` bounds.
+"""
 function project_bounded_weights(raw_w::Vector{Float64}, min_w::Float64, max_w::Float64)::Vector{Float64}
     w = copy(raw_w)
     for _ in 1:15
@@ -337,6 +367,11 @@ function optimize_weights(
     return best_w
 end
 
+"""
+    compute_conditional_metrics(net_pnl::Vector{Float64})::ConditionalMetrics
+
+Compute VaR and CVaR/ES summary statistics from a net P&L vector.
+"""
 function compute_conditional_metrics(net_pnl::Vector{Float64})::ConditionalMetrics
     gains = filter(x -> x > 0.0, net_pnl)
     losses = filter(x -> x < 0.0, net_pnl)
